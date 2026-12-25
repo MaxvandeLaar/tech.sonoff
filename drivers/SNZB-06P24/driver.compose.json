@@ -1,0 +1,60 @@
+{
+  "name": {
+    "en": "Human Presence Sensor (SNZB-06P24)"
+  },
+  "class": "sensor",
+  "platforms": [
+    "local"
+  ],
+  "connectivity": [
+    "zigbee"
+  ],
+  "icon": "{{driverAssetsPath}}/icon.svg",
+  "images": {
+    "large": "{{driverAssetsPath}}/images/large.png",
+    "small": "{{driverAssetsPath}}/images/small.png"
+  },
+  "capabilities": [
+    "alarm_motion",
+    "measure_luminance",
+    "button.spatial_learning"
+  ],
+  "capabilitiesOptions": {
+    "button.spatial_learning": {
+      "maintenanceAction": true,
+      "title": {
+        "en": "Start spatial learning"
+      },
+      "desc": {
+        "en": "Teaches the sensor to ignore fixed sources of interference, such as fans. Leave the detection area before starting and stay out until it has finished (about 1 minute)."
+      }
+    }
+  },
+  "zigbee": {
+    "manufacturerName": "SONOFF",
+    "productId": [
+      "SNZB-06P24"
+    ],
+    "endpoints": {
+      "1": {
+        "clusters": [
+          0,
+          3,
+          1024,
+          1030,
+          64529
+        ],
+        "bindings": [
+          1024,
+          1030
+        ]
+      }
+    },
+    "learnmode": {
+      "image": "{{driverAssetsPath}}/learn.svg",
+      "instruction": {
+        "en": "Press and hold the button on the device for approximately 5 seconds until the LED blinks, indicating it's in pairing mode."
+      }
+    }
+  }
+}

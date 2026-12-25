@@ -1,0 +1,136 @@
+[
+  {
+    "type": "group",
+    "label": {
+      "en": "Presence detection"
+    },
+    "children": [
+      {
+        "id": "occupancy_timeout",
+        "type": "number",
+        "label": {
+          "en": "Occupancy timeout"
+        },
+        "hint": {
+          "en": "Time without detected presence before the motion alarm is reset. 30 seconds or more is recommended to reduce missed detections."
+        },
+        "value": 30,
+        "attr": {
+          "min": 15,
+          "max": 65535,
+          "step": 1
+        },
+        "units": {
+          "en": "s"
+        }
+      },
+      {
+        "id": "radar_sensitivity",
+        "type": "number",
+        "label": {
+          "en": "Radar sensitivity"
+        },
+        "hint": {
+          "en": "Fine-tunes the sensitivity of the radar, from -6 (lowest) to 6 (highest). Run spatial learning again after changing this."
+        },
+        "value": 0,
+        "attr": {
+          "min": -6,
+          "max": 6,
+          "step": 1
+        }
+      }
+    ]
+  },
+  {
+    "type": "group",
+    "label": {
+      "en": "Detection zones"
+    },
+    "children": [
+      {
+        "id": "detection_zone_1",
+        "type": "checkbox",
+        "label": {
+          "en": "Zone 1 (0 - 1 m)"
+        },
+        "value": true
+      },
+      {
+        "id": "detection_zone_2",
+        "type": "checkbox",
+        "label": {
+          "en": "Zone 2 (1 - 1.5 m)"
+        },
+        "value": true
+      },
+      {
+        "id": "detection_zone_3",
+        "type": "checkbox",
+        "label": {
+          "en": "Zone 3 (1.5 - 2 m)"
+        },
+        "value": true
+      },
+      {
+        "id": "detection_zone_4",
+        "type": "checkbox",
+        "label": {
+          "en": "Zone 4 (2 - 2.5 m)"
+        },
+        "value": true
+      },
+      {
+        "id": "detection_zone_5",
+        "type": "checkbox",
+        "label": {
+          "en": "Zone 5 (2.5 - 3 m)"
+        },
+        "value": true
+      },
+      {
+        "id": "detection_zone_6",
+        "type": "checkbox",
+        "label": {
+          "en": "Zone 6 (3 - 3.5 m)"
+        },
+        "value": true
+      },
+      {
+        "id": "detection_zone_7",
+        "type": "checkbox",
+        "label": {
+          "en": "Zone 7 (3.5 - 4 m)"
+        },
+        "value": true
+      }
+    ]
+  },
+  {
+    "type": "group",
+    "label": {
+      "en": "Illuminance"
+    },
+    "children": [
+      {
+        "id": "illumination_offset",
+        "type": "number",
+        "label": {
+          "en": "Illuminance offset"
+        },
+        "hint": {
+          "en": "Offset applied by the sensor to the measured illuminance."
+        },
+        "value": 0,
+        "attr": {
+          "min": -1000,
+          "max": 1000,
+          "step": 1
+        },
+        "units": {
+          "en": "lx"
+        }
+      }
+    ]
+  }
+]
