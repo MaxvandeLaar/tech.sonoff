@@ -17,6 +17,7 @@
   "capabilities": [
     "alarm_motion",
     "measure_luminance",
+    "spatial_learning_state",
     "button.spatial_learning"
   ],
   "capabilitiesOptions": {
@@ -53,7 +54,7 @@
     "learnmode": {
       "image": "{{driverAssetsPath}}/learn.svg",
       "instruction": {
-        "en": "Press and hold the button on the device for approximately 5 seconds until the LED blinks, indicating it's in pairing mode."
+        "en": "Press and hold the button on the device for approximately 5 seconds until the LED slowly flashes red, indicating it's in pairing mode."
       }
     }
   }

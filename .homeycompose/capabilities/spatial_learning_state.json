@@ -1,0 +1,37 @@
+{
+    "type": "enum",
+    "getable": true,
+    "setable": false,
+    "values": [
+        {
+            "id": "idle",
+            "title": {
+                "en": "Idle"
+            }
+        },
+        {
+            "id": "learning",
+            "title": {
+                "en": "Learning"
+            }
+        },
+        {
+            "id": "success",
+            "title": {
+                "en": "Completed"
+            }
+        },
+        {
+            "id": "failed",
+            "title": {
+                "en": "Failed"
+            }
+        }
+    ],
+    "title": {
+        "en": "Spatial learning"
+    },
+    "desc": {
+        "en": "Status of the calibration that teaches the sensor to ignore fixed sources of interference."
+    }
+}

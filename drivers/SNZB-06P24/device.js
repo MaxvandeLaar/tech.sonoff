@@ -24,6 +24,13 @@ const SPATIAL_LEARNING = {
   RESULT: 0x02,
 };
 
+// SONOFF's own integrations disagree on whether the learning command needs a manufacturer code,
+// so the variants are tried in this order until the device confirms.
+const SPATIAL_LEARNING_COMMANDS = ['spatialLearning', 'spatialLearningManufacturer'];
+const SPATIAL_LEARNING_CONFIRM_TIMEOUT = 4 * 1000;
+const SPATIAL_LEARNING_MIN_TIMEOUT = 60 * 1000;
+const SPATIAL_LEARNING_MAX_TIMEOUT = 10 * 60 * 1000;
+
 class SensorSNZB06P24 extends ZigBeeDevice {
 
   async onNodeInit({ zclNode }) {
@@ -49,9 +56,7 @@ class SensorSNZB06P24 extends ZigBeeDevice {
       },
     });
 
-    this.registerCapabilityListener('button.spatial_learning', () => this.startSpatialLearning());
-    zclNode.endpoints[1].clusters[SonoffSpecificCluster.NAME]
-      .onSpatialLearning = payload => this.onSpatialLearning(payload);
+    await this.initSpatialLearning(zclNode);
 
     if (this.isFirstInit()) {
       await SonoffHelpers.configureReporting(this, [
@@ -154,22 +159,71 @@ class SensorSNZB06P24 extends ZigBeeDevice {
     if (rejected) throw new Error(`Device rejected the setting: ${rejected.status}`);
   }
 
+  async initSpatialLearning(zclNode) {
+    // Devices that were paired before this capability was introduced do not have it yet
+    if (!this.hasCapability('spatial_learning_state')) {
+      await this.addCapability('spatial_learning_state').catch(this.error);
+    }
+
+    // The result of a run that was interrupted by an app restart will never be received
+    const state = this.getCapabilityValue('spatial_learning_state');
+    if (state === null || state === 'learning') this.setSpatialLearningState('idle');
+
+    this.registerCapabilityListener('button.spatial_learning', () => this.startSpatialLearning());
+
+    const cluster = zclNode.endpoints[1].clusters[SonoffSpecificCluster.NAME];
+    cluster.onSpatialLearning = payload => this.onSpatialLearning(payload);
+    cluster.onSpatialLearningManufacturer = payload => this.onSpatialLearning(payload);
+  }
+
+  setSpatialLearningState(state) {
+    this.setCapabilityValue('spatial_learning_state', state).catch(this.error);
+  }
+
   async startSpatialLearning() {
+    this.log('Starting spatial learning');
+
+    for (const command of SPATIAL_LEARNING_COMMANDS) {
+      if (await this.sendSpatialLearningStart(command)) return;
+      this.log(`No confirmation received for ${command}`);
+    }
+
+    this.setSpatialLearningState('failed');
+    throw new Error('The sensor did not confirm the start of spatial learning');
+  }
+
+  /**
+   * Sends the start command.
+   * @returns {Promise<boolean>} Whether the device confirmed that it started
+   */
+  async sendSpatialLearningStart(command) {
     // Payload: sub command (uint8) and a timestamp in ms that identifies this run (uint64)
     const data = Buffer.alloc(9);
     data.writeUInt8(SPATIAL_LEARNING.START, 0);
     data.writeBigUInt64LE(BigInt(Date.now()), 1);
 
-    this.log('Starting spatial learning');
-    await this.unsetWarning().catch(this.error);
-    // The device answers with its own spatialLearning command, see onSpatialLearning
-    await this.zclNode.endpoints[1].clusters[SonoffSpecificCluster.NAME]
-      .spatialLearning({ data }, { waitForResponse: false });
+    let timeout;
+    const confirmation = new Promise(resolve => {
+      this._confirmSpatialLearning = () => resolve(true);
+      timeout = this.homey.setTimeout(() => resolve(false), SPATIAL_LEARNING_CONFIRM_TIMEOUT);
+    });
+
+    try {
+      // The device answers with its own spatialLearning command, see onSpatialLearning
+      await this.zclNode.endpoints[1].clusters[SonoffSpecificCluster.NAME][command](
+        { data }, { waitForResponse: false },
+      );
+      return await confirmation;
+    } finally {
+      this.homey.clearTimeout(timeout);
+      this._confirmSpatialLearning = null;
+    }
   }
 
   onSpatialLearning({ data }) {
     if (data[0] === SPATIAL_LEARNING.STARTED) {
-      this.log('Spatial learning started');
+      if (this._confirmSpatialLearning) this._confirmSpatialLearning();
+      this.onSpatialLearningStarted(data);
       return;
     }
 
@@ -177,16 +231,35 @@ class SensorSNZB06P24 extends ZigBeeDevice {
       // Payload: sub command (uint8), timestamp (uint64), state (uint8), reason (uint8)
       const state = data[9];
       const reason = data[10];
-      if (state === 0 && reason === 0) {
-        this.log('Spatial learning finished');
-        return;
-      }
-      this.error(`Spatial learning failed, state: ${state}, reason: ${reason}`);
-      this.setWarning('Spatial learning failed, please try again.').catch(this.error);
+      const success = state === 0 && reason === 0;
+      this.log(`Spatial learning finished, success: ${success}, state: ${state}, reason: ${reason}`);
+
+      this.homey.clearTimeout(this._spatialLearningTimeout);
+      this.setSpatialLearningState(success ? 'success' : 'failed');
       return;
     }
 
     this.log('Unknown spatial learning message:', data);
+  }
+
+  onSpatialLearningStarted(data) {
+    // Payload: sub command (uint8), timestamp (uint64), expected end time in ms (uint64)
+    const duration = data.length >= 17
+      ? Number(data.readBigUInt64LE(9) - data.readBigUInt64LE(1))
+      : 0;
+    this.log(`Spatial learning started, expected duration: ${duration} ms`);
+    this.setSpatialLearningState('learning');
+
+    // Do not keep waiting when the result gets lost, allow some extra time for it to arrive
+    const timeout = Math.min(
+      Math.max(duration + 15 * 1000, SPATIAL_LEARNING_MIN_TIMEOUT),
+      SPATIAL_LEARNING_MAX_TIMEOUT,
+    );
+    this.homey.clearTimeout(this._spatialLearningTimeout);
+    this._spatialLearningTimeout = this.homey.setTimeout(() => {
+      this.error('No spatial learning result received');
+      this.setSpatialLearningState('failed');
+    }, timeout);
   }
 
 }

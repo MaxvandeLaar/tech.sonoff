@@ -1063,6 +1063,7 @@
       "capabilities": [
         "alarm_motion",
         "measure_luminance",
+        "spatial_learning_state",
         "button.spatial_learning"
       ],
       "capabilitiesOptions": {
@@ -1099,7 +1100,7 @@
         "learnmode": {
           "image": "/drivers/SNZB-06P24/assets/learn.svg",
           "instruction": {
-            "en": "Press and hold the button on the device for approximately 5 seconds until the LED blinks, indicating it's in pairing mode."
+            "en": "Press and hold the button on the device for approximately 5 seconds until the LED slowly flashes red, indicating it's in pairing mode."
           }
         }
       },
@@ -2530,6 +2531,43 @@
       },
       "desc": {
         "en": "Indicates if the light is bright or dim."
+      }
+    },
+    "spatial_learning_state": {
+      "type": "enum",
+      "getable": true,
+      "setable": false,
+      "values": [
+        {
+          "id": "idle",
+          "title": {
+            "en": "Idle"
+          }
+        },
+        {
+          "id": "learning",
+          "title": {
+            "en": "Learning"
+          }
+        },
+        {
+          "id": "success",
+          "title": {
+            "en": "Completed"
+          }
+        },
+        {
+          "id": "failed",
+          "title": {
+            "en": "Failed"
+          }
+        }
+      ],
+      "title": {
+        "en": "Spatial learning"
+      },
+      "desc": {
+        "en": "Status of the calibration that teaches the sensor to ignore fixed sources of interference."
       }
     }
   }
