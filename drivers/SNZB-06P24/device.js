@@ -1,7 +1,7 @@
 'use strict';
 
 const { ZigBeeDevice } = require('homey-zigbeedriver');
-const { Cluster, CLUSTER } = require('zigbee-clusters');
+const { BoundCluster, Cluster, CLUSTER } = require('zigbee-clusters');
 const SonoffSpecificCluster = require('../../lib/SonoffSpecificCluster');
 const SonoffHelpers = require('../../lib/SonoffHelpers');
 
@@ -35,12 +35,23 @@ const SPATIAL_LEARNING = {
   RESULT: 0x02,
 };
 
-// SONOFF's own integrations disagree on whether the learning command needs a manufacturer code,
-// so the variants are tried in this order until the device confirms.
-const SPATIAL_LEARNING_COMMANDS = ['spatialLearning', 'spatialLearningManufacturer'];
 const SPATIAL_LEARNING_CONFIRM_TIMEOUT = 4 * 1000;
 const SPATIAL_LEARNING_MIN_TIMEOUT = 60 * 1000;
 const SPATIAL_LEARNING_MAX_TIMEOUT = 10 * 60 * 1000;
+
+/**
+ * The sensor reports its spatial learning progress as a command towards Homey instead of as a
+ * response, so those frames are only delivered to a cluster that is bound to the endpoint.
+ */
+class SonoffSpecificBoundCluster extends BoundCluster {
+
+  constructor(onSpatialLearning) {
+    super();
+    this.spatialLearning = onSpatialLearning;
+    this.spatialLearningManufacturer = onSpatialLearning;
+  }
+
+}
 
 class SensorSNZB06P24 extends ZigBeeDevice {
 
@@ -272,9 +283,10 @@ class SensorSNZB06P24 extends ZigBeeDevice {
 
     this.registerCapabilityListener('button.spatial_learning', () => this.startSpatialLearning());
 
-    const cluster = zclNode.endpoints[1].clusters[SonoffSpecificCluster.NAME];
-    cluster.onSpatialLearning = payload => this.onSpatialLearning(payload);
-    cluster.onSpatialLearningManufacturer = payload => this.onSpatialLearning(payload);
+    zclNode.endpoints[1].bind(
+      SonoffSpecificCluster.NAME,
+      new SonoffSpecificBoundCluster(payload => this.onSpatialLearning(payload)),
+    );
   }
 
   setSpatialLearningState(state) {
@@ -284,10 +296,7 @@ class SensorSNZB06P24 extends ZigBeeDevice {
   async startSpatialLearning() {
     this.log('Starting spatial learning');
 
-    for (const command of SPATIAL_LEARNING_COMMANDS) {
-      if (await this.sendSpatialLearningStart(command)) return;
-      this.log(`No confirmation received for ${command}`);
-    }
+    if (await this.sendSpatialLearningStart()) return;
 
     this.setSpatialLearningState('failed');
     throw new Error('The sensor did not confirm the start of spatial learning');
@@ -297,7 +306,7 @@ class SensorSNZB06P24 extends ZigBeeDevice {
    * Sends the start command.
    * @returns {Promise<boolean>} Whether the device confirmed that it started
    */
-  async sendSpatialLearningStart(command) {
+  async sendSpatialLearningStart() {
     // Payload: sub command (uint8) and a timestamp in ms that identifies this run (uint64)
     const data = Buffer.alloc(9);
     data.writeUInt8(SPATIAL_LEARNING.START, 0);
@@ -311,7 +320,7 @@ class SensorSNZB06P24 extends ZigBeeDevice {
 
     try {
       // The device answers with its own spatialLearning command, see onSpatialLearning
-      await this.zclNode.endpoints[1].clusters[SonoffSpecificCluster.NAME][command](
+      await this.zclNode.endpoints[1].clusters[SonoffSpecificCluster.NAME].spatialLearning(
         { data }, { waitForResponse: false },
       );
       return await confirmation;
