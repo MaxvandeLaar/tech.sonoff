@@ -18,6 +18,17 @@ const ZONE_BANDS = {
   detection_zone_7: ['band7'],
 };
 
+// The outer edge of each zone in metres, which is the range that it adds to the detection area
+const ZONE_RANGES = {
+  detection_zone_1: 1,
+  detection_zone_2: 1.5,
+  detection_zone_3: 2,
+  detection_zone_4: 2.5,
+  detection_zone_5: 3,
+  detection_zone_6: 3.5,
+  detection_zone_7: 4,
+};
+
 const SPATIAL_LEARNING = {
   START: 0x00,
   STARTED: 0x01,
@@ -56,6 +67,7 @@ class SensorSNZB06P24 extends ZigBeeDevice {
       },
     });
 
+    await this.initDetectionRange();
     await this.initSpatialLearning(zclNode);
 
     if (this.isFirstInit()) {
@@ -122,6 +134,8 @@ class SensorSNZB06P24 extends ZigBeeDevice {
     if (Object.keys(settings).length > 0) {
       await this.setSettings(settings).catch(err => this.error('Could not update settings', err));
     }
+
+    this.updateDetectionRange();
   }
 
   async onSettings({ newSettings, changedKeys }) {
@@ -146,6 +160,8 @@ class SensorSNZB06P24 extends ZigBeeDevice {
     if (Object.keys(sonoffAttributes).length > 0) {
       await this.writeSettings(SonoffSpecificCluster, sonoffAttributes);
     }
+
+    if ('occupancy_zone_enable' in sonoffAttributes) this.updateDetectionRange(newSettings);
   }
 
   async writeSettings(cluster, values) {
@@ -157,6 +173,73 @@ class SensorSNZB06P24 extends ZigBeeDevice {
       ? response.attributes.find(({ status }) => status !== 'SUCCESS')
       : undefined;
     if (rejected) throw new Error(`Device rejected the setting: ${rejected.status}`);
+  }
+
+  /**
+   * Adds the capability to devices that were paired before it existed and shows the current range.
+   */
+  async initDetectionRange() {
+    if (!this.hasCapability('detection_range')) {
+      await this.addCapability('detection_range').catch(this.error);
+    }
+
+    this.updateDetectionRange();
+  }
+
+  /**
+   * @returns {Object} The enabled state of every zone, keyed by setting id
+   */
+  getDetectionZones() {
+    const settings = this.getSettings();
+    return Object.fromEntries(Object.keys(ZONE_BANDS).map(zone => [zone, settings[zone] === true]));
+  }
+
+  isDetectionZoneEnabled(zone) {
+    return this.getDetectionZones()[zone] === true;
+  }
+
+  /**
+   * Sets the capability to the outer edge of the furthest enabled zone.
+   */
+  updateDetectionRange(zones = this.getDetectionZones()) {
+    const ranges = Object.entries(ZONE_RANGES)
+      .filter(([zone]) => zones[zone])
+      .map(([, range]) => range);
+    const range = ranges.length > 0 ? Math.max(...ranges) : 0;
+
+    this.setCapabilityValue('detection_range', range).catch(this.error);
+  }
+
+  /**
+   * Enables every zone up to the given range and disables the ones beyond it.
+   * @param {number} range The range in metres
+   */
+  async setDetectionRange(range) {
+    const zones = Object.fromEntries(Object.entries(ZONE_RANGES)
+      .map(([zone, outerEdge]) => [zone, outerEdge <= range]));
+
+    await this.setDetectionZones(zones);
+  }
+
+  async setDetectionZoneEnabled(zone, enabled) {
+    await this.setDetectionZones({ [zone]: enabled });
+  }
+
+  /**
+   * Writes the zones to the device and keeps the settings and the capability in sync.
+   * @param {Object} changes The zones to change, keyed by setting id
+   */
+  async setDetectionZones(changes) {
+    const zones = { ...this.getDetectionZones(), ...changes };
+    const bands = Object.entries(ZONE_BANDS)
+      .filter(([zone]) => zones[zone])
+      .flatMap(([, zoneBands]) => zoneBands);
+
+    // Errors are not caught, so the Flow card fails instead of reporting a change that did not happen
+    await this.writeSettings(SonoffSpecificCluster, { occupancy_zone_enable: bands });
+
+    await this.setSettings(zones).catch(err => this.error('Could not update the zone settings', err));
+    this.updateDetectionRange(zones);
   }
 
   async initSpatialLearning(zclNode) {

@@ -1063,6 +1063,7 @@
       "capabilities": [
         "alarm_motion",
         "measure_luminance",
+        "detection_range",
         "spatial_learning_state",
         "button.spatial_learning"
       ],
@@ -2506,6 +2507,305 @@
           }
         ]
       }
+    ],
+    "conditions": [
+      {
+        "id": "SNZB-06P24_detection_range_is",
+        "title": {
+          "en": "The detection range !{{is|is not}} at least ..."
+        },
+        "titleFormatted": {
+          "en": "The detection range !{{is|is not}} at least [[range]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=SNZB-06P24"
+          },
+          {
+            "type": "dropdown",
+            "name": "range",
+            "title": {
+              "en": "Range"
+            },
+            "values": [
+              {
+                "id": "1",
+                "title": {
+                  "en": "1 m"
+                }
+              },
+              {
+                "id": "1.5",
+                "title": {
+                  "en": "1.5 m"
+                }
+              },
+              {
+                "id": "2",
+                "title": {
+                  "en": "2 m"
+                }
+              },
+              {
+                "id": "2.5",
+                "title": {
+                  "en": "2.5 m"
+                }
+              },
+              {
+                "id": "3",
+                "title": {
+                  "en": "3 m"
+                }
+              },
+              {
+                "id": "3.5",
+                "title": {
+                  "en": "3.5 m"
+                }
+              },
+              {
+                "id": "4",
+                "title": {
+                  "en": "4 m"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "SNZB-06P24_detection_zone_enabled",
+        "title": {
+          "en": "A detection zone !{{is|is not}} turned on"
+        },
+        "titleFormatted": {
+          "en": "Detection zone [[zone]] !{{is|is not}} turned on"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=SNZB-06P24"
+          },
+          {
+            "type": "dropdown",
+            "name": "zone",
+            "title": {
+              "en": "Zone"
+            },
+            "values": [
+              {
+                "id": "detection_zone_1",
+                "title": {
+                  "en": "Zone 1 (0 - 1 m)"
+                }
+              },
+              {
+                "id": "detection_zone_2",
+                "title": {
+                  "en": "Zone 2 (1 - 1.5 m)"
+                }
+              },
+              {
+                "id": "detection_zone_3",
+                "title": {
+                  "en": "Zone 3 (1.5 - 2 m)"
+                }
+              },
+              {
+                "id": "detection_zone_4",
+                "title": {
+                  "en": "Zone 4 (2 - 2.5 m)"
+                }
+              },
+              {
+                "id": "detection_zone_5",
+                "title": {
+                  "en": "Zone 5 (2.5 - 3 m)"
+                }
+              },
+              {
+                "id": "detection_zone_6",
+                "title": {
+                  "en": "Zone 6 (3 - 3.5 m)"
+                }
+              },
+              {
+                "id": "detection_zone_7",
+                "title": {
+                  "en": "Zone 7 (3.5 - 4 m)"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "actions": [
+      {
+        "id": "SNZB-06P24_set_detection_range",
+        "title": {
+          "en": "Set the detection range"
+        },
+        "titleFormatted": {
+          "en": "Set the detection range to [[range]]"
+        },
+        "hint": {
+          "en": "Enables all detection zones up to the chosen distance and disables the zones beyond it."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=SNZB-06P24"
+          },
+          {
+            "type": "dropdown",
+            "name": "range",
+            "title": {
+              "en": "Range"
+            },
+            "values": [
+              {
+                "id": "1",
+                "title": {
+                  "en": "1 m"
+                }
+              },
+              {
+                "id": "1.5",
+                "title": {
+                  "en": "1.5 m"
+                }
+              },
+              {
+                "id": "2",
+                "title": {
+                  "en": "2 m"
+                }
+              },
+              {
+                "id": "2.5",
+                "title": {
+                  "en": "2.5 m"
+                }
+              },
+              {
+                "id": "3",
+                "title": {
+                  "en": "3 m"
+                }
+              },
+              {
+                "id": "3.5",
+                "title": {
+                  "en": "3.5 m"
+                }
+              },
+              {
+                "id": "4",
+                "title": {
+                  "en": "4 m"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "SNZB-06P24_set_detection_zone",
+        "title": {
+          "en": "Turn a detection zone on or off"
+        },
+        "titleFormatted": {
+          "en": "Turn detection zone [[zone]] [[state]]"
+        },
+        "hint": {
+          "en": "Changes a single zone, which allows gaps in the detected range. Use this to ignore a specific distance, such as a doorway."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=SNZB-06P24"
+          },
+          {
+            "type": "dropdown",
+            "name": "zone",
+            "title": {
+              "en": "Zone"
+            },
+            "values": [
+              {
+                "id": "detection_zone_1",
+                "title": {
+                  "en": "Zone 1 (0 - 1 m)"
+                }
+              },
+              {
+                "id": "detection_zone_2",
+                "title": {
+                  "en": "Zone 2 (1 - 1.5 m)"
+                }
+              },
+              {
+                "id": "detection_zone_3",
+                "title": {
+                  "en": "Zone 3 (1.5 - 2 m)"
+                }
+              },
+              {
+                "id": "detection_zone_4",
+                "title": {
+                  "en": "Zone 4 (2 - 2.5 m)"
+                }
+              },
+              {
+                "id": "detection_zone_5",
+                "title": {
+                  "en": "Zone 5 (2.5 - 3 m)"
+                }
+              },
+              {
+                "id": "detection_zone_6",
+                "title": {
+                  "en": "Zone 6 (3 - 3.5 m)"
+                }
+              },
+              {
+                "id": "detection_zone_7",
+                "title": {
+                  "en": "Zone 7 (3.5 - 4 m)"
+                }
+              }
+            ]
+          },
+          {
+            "type": "dropdown",
+            "name": "state",
+            "title": {
+              "en": "State"
+            },
+            "values": [
+              {
+                "id": "on",
+                "title": {
+                  "en": "on"
+                }
+              },
+              {
+                "id": "off",
+                "title": {
+                  "en": "off"
+                }
+              }
+            ]
+          }
+        ]
+      }
     ]
   },
   "capabilities": {
@@ -2531,6 +2831,25 @@
       },
       "desc": {
         "en": "Indicates if the light is bright or dim."
+      }
+    },
+    "detection_range": {
+      "type": "number",
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "units": {
+        "en": "m"
+      },
+      "min": 0,
+      "max": 4,
+      "step": 0.5,
+      "decimals": 1,
+      "title": {
+        "en": "Detection range"
+      },
+      "desc": {
+        "en": "The distance up to which the sensor currently looks for presence, based on the enabled detection zones."
       }
     },
     "spatial_learning_state": {

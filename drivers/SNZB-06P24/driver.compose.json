@@ -17,6 +17,7 @@
   "capabilities": [
     "alarm_motion",
     "measure_luminance",
+    "detection_range",
     "spatial_learning_state",
     "button.spatial_learning"
   ],

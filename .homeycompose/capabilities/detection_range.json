@@ -1,0 +1,19 @@
+{
+    "type": "number",
+    "getable": true,
+    "setable": false,
+    "uiComponent": "sensor",
+    "units": {
+        "en": "m"
+    },
+    "min": 0,
+    "max": 4,
+    "step": 0.5,
+    "decimals": 1,
+    "title": {
+        "en": "Detection range"
+    },
+    "desc": {
+        "en": "The distance up to which the sensor currently looks for presence, based on the enabled detection zones."
+    }
+}
