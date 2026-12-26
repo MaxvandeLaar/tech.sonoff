@@ -70,27 +70,45 @@ class SensorSNZB06P24 extends ZigBeeDevice {
     await this.initDetectionRange();
     await this.initSpatialLearning(zclNode);
 
-    if (this.isFirstInit()) {
-      await SonoffHelpers.configureReporting(this, [
-        {
-          endpointId: 1,
-          cluster: CLUSTER.OCCUPANCY_SENSING,
-          attributeName: 'occupancy',
-          minInterval: 0,
-          maxInterval: 3600,
-        },
-        {
-          endpointId: 1,
-          cluster: CLUSTER.ILLUMINANCE_MEASUREMENT,
-          attributeName: 'measuredValue',
-          minInterval: 10,
-          maxInterval: 3600,
-          minChange: 500, // Logarithmic scale, equals a change of about 12%
-        },
-      ]);
-    }
+    // Reconfigured on every init, not just the first one: the sensor only sends illuminance on a
+    // 12% change, so without the maxInterval heartbeat a stale value can linger indefinitely on
+    // devices that were paired before this was configured, or where the configuration failed.
+    await SonoffHelpers.configureReporting(this, [
+      {
+        endpointId: 1,
+        cluster: CLUSTER.OCCUPANCY_SENSING,
+        attributeName: 'occupancy',
+        minInterval: 0,
+        maxInterval: 3600,
+      },
+      {
+        endpointId: 1,
+        cluster: CLUSTER.ILLUMINANCE_MEASUREMENT,
+        attributeName: 'measuredValue',
+        minInterval: 10,
+        maxInterval: 3600,
+        minChange: 500, // Logarithmic scale, equals a change of about 12%
+      },
+    ]);
 
     await this.syncSettings(zclNode);
+    await this.refreshIlluminance();
+  }
+
+  /**
+   * Reads the illuminance from the sensor. `getOnStart` only fires while the capability value is
+   * still unknown, so this is the only thing that corrects a value that went stale.
+   */
+  async refreshIlluminance() {
+    try {
+      const { measuredValue } = await this.zclNode.endpoints[1]
+        .clusters[CLUSTER.ILLUMINANCE_MEASUREMENT.NAME].readAttributes(['measuredValue']);
+      const lux = this.parseIlluminance(measuredValue);
+      this.log(`Illuminance read: ${measuredValue} (${lux} lx)`);
+      if (lux !== null) await this.setCapabilityValue('measure_luminance', lux);
+    } catch (error) {
+      this.error('Could not read the illuminance', error);
+    }
   }
 
   /**
