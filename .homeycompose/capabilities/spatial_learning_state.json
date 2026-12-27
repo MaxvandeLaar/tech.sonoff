@@ -2,6 +2,7 @@
     "type": "enum",
     "getable": true,
     "setable": false,
+    "uiComponent": null,
     "values": [
         {
             "id": "idle",

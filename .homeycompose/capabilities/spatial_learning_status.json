@@ -1,0 +1,13 @@
+{
+    "type": "string",
+    "getable": true,
+    "setable": false,
+    "uiComponent": "sensor",
+    "insights": false,
+    "title": {
+        "en": "Spatial learning"
+    },
+    "desc": {
+        "en": "Status of the calibration that teaches the sensor to ignore fixed sources of interference, including its progress while it runs."
+    }
+}

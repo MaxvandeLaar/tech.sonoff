@@ -38,6 +38,15 @@ const SPATIAL_LEARNING = {
 const SPATIAL_LEARNING_CONFIRM_TIMEOUT = 4 * 1000;
 const SPATIAL_LEARNING_MIN_TIMEOUT = 60 * 1000;
 const SPATIAL_LEARNING_MAX_TIMEOUT = 10 * 60 * 1000;
+const SPATIAL_LEARNING_PROGRESS_INTERVAL = 2 * 1000;
+
+// The texts shown in spatial_learning_status, the progress is appended while learning
+const SPATIAL_LEARNING_TEXT = {
+  idle: 'Idle',
+  learning: 'Learning',
+  success: 'Completed',
+  failed: 'Failed',
+};
 
 /**
  * The sensor reports its spatial learning progress as a command towards Homey instead of as a
@@ -272,14 +281,16 @@ class SensorSNZB06P24 extends ZigBeeDevice {
   }
 
   async initSpatialLearning(zclNode) {
-    // Devices that were paired before this capability was introduced do not have it yet
-    if (!this.hasCapability('spatial_learning_state')) {
-      await this.addCapability('spatial_learning_state').catch(this.error);
+    // Devices that were paired before these capabilities were introduced do not have them yet
+    for (const capability of ['spatial_learning_state', 'spatial_learning_status']) {
+      if (!this.hasCapability(capability)) await this.addCapability(capability).catch(this.error);
     }
 
-    // The result of a run that was interrupted by an app restart will never be received
+    // The result of a run that was interrupted by an app restart will never be received. Setting
+    // the state again also fills the status text on devices that only had the state capability.
     const state = this.getCapabilityValue('spatial_learning_state');
-    if (state === null || state === 'learning') this.setSpatialLearningState('idle');
+    const interrupted = state === null || state === 'learning';
+    this.setSpatialLearningState(interrupted ? 'idle' : state);
 
     this.registerCapabilityListener('button.spatial_learning', () => this.startSpatialLearning());
 
@@ -289,12 +300,20 @@ class SensorSNZB06P24 extends ZigBeeDevice {
     );
   }
 
-  setSpatialLearningState(state) {
+  /**
+   * @param {string} state One of the spatial_learning_state values
+   * @param {string} [text] The text to show, defaults to the one belonging to the state
+   */
+  setSpatialLearningState(state, text = SPATIAL_LEARNING_TEXT[state]) {
     this.setCapabilityValue('spatial_learning_state', state).catch(this.error);
+    this.setCapabilityValue('spatial_learning_status', text).catch(this.error);
   }
 
   async startSpatialLearning() {
     this.log('Starting spatial learning');
+
+    this.stopSpatialLearningTimers();
+    this.setSpatialLearningState('learning', 'Starting');
 
     if (await this.sendSpatialLearningStart()) return;
 
@@ -344,7 +363,7 @@ class SensorSNZB06P24 extends ZigBeeDevice {
       const success = state === 0 && reason === 0;
       this.log(`Spatial learning finished, success: ${success}, state: ${state}, reason: ${reason}`);
 
-      this.homey.clearTimeout(this._spatialLearningTimeout);
+      this.stopSpatialLearningTimers();
       this.setSpatialLearningState(success ? 'success' : 'failed');
       return;
     }
@@ -358,18 +377,53 @@ class SensorSNZB06P24 extends ZigBeeDevice {
       ? Number(data.readBigUInt64LE(9) - data.readBigUInt64LE(1))
       : 0;
     this.log(`Spatial learning started, expected duration: ${duration} ms`);
-    this.setSpatialLearningState('learning');
+
+    this.stopSpatialLearningTimers();
+    this.showSpatialLearningProgress(duration);
 
     // Do not keep waiting when the result gets lost, allow some extra time for it to arrive
     const timeout = Math.min(
       Math.max(duration + 15 * 1000, SPATIAL_LEARNING_MIN_TIMEOUT),
       SPATIAL_LEARNING_MAX_TIMEOUT,
     );
-    this.homey.clearTimeout(this._spatialLearningTimeout);
     this._spatialLearningTimeout = this.homey.setTimeout(() => {
       this.error('No spatial learning result received');
+      this.stopSpatialLearningTimers();
       this.setSpatialLearningState('failed');
     }, timeout);
+  }
+
+  /**
+   * Counts the status text up towards the moment the sensor expects to be done, since the sensor
+   * only reports a start and a result and nothing in between.
+   * @param {number} duration The expected duration in ms, 0 when the sensor did not report one
+   */
+  showSpatialLearningProgress(duration) {
+    if (duration <= 0) {
+      this.setSpatialLearningState('learning');
+      return;
+    }
+
+    const startedAt = Date.now();
+    const update = () => {
+      // The run is only done once the result arrives, so the last percent is kept in reserve
+      const progress = Math.min(99, Math.floor(((Date.now() - startedAt) / duration) * 100));
+      this.setSpatialLearningState('learning', `${SPATIAL_LEARNING_TEXT.learning} ${progress}%`);
+    };
+
+    update();
+    this._spatialLearningProgress = this.homey
+      .setInterval(update, SPATIAL_LEARNING_PROGRESS_INTERVAL);
+  }
+
+  stopSpatialLearningTimers() {
+    this.homey.clearTimeout(this._spatialLearningTimeout);
+    this.homey.clearInterval(this._spatialLearningProgress);
+  }
+
+  onDeleted() {
+    this.stopSpatialLearningTimers();
+    super.onDeleted();
   }
 
 }

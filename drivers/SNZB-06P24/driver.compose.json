@@ -18,14 +18,14 @@
     "alarm_motion",
     "measure_luminance",
     "detection_range",
-    "spatial_learning_state",
-    "button.spatial_learning"
+    "spatial_learning_status",
+    "button.spatial_learning",
+    "spatial_learning_state"
   ],
   "capabilitiesOptions": {
     "button.spatial_learning": {
-      "maintenanceAction": true,
       "title": {
-        "en": "Start spatial learning"
+        "en": "Start learning"
       },
       "desc": {
         "en": "Teaches the sensor to ignore fixed sources of interference, such as fans. Leave the detection area before starting and stay out until it has finished (about 1 minute)."
