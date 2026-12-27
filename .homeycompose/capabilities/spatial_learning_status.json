@@ -3,11 +3,14 @@
     "getable": true,
     "setable": false,
     "uiComponent": "sensor",
+    "icon": "/assets/capabilities/spatial_learning.svg",
     "insights": false,
     "title": {
-        "en": "Spatial learning"
+        "en": "Spatial learning",
+        "nl": "Ruimtekalibratie"
     },
     "desc": {
-        "en": "Status of the calibration that teaches the sensor to ignore fixed sources of interference, including its progress while it runs."
+        "en": "Status of the calibration that teaches the sensor to ignore fixed sources of interference, including its progress while it runs.",
+        "nl": "Status van de kalibratie die de sensor leert om vaste storingsbronnen te negeren, inclusief de voortgang terwijl de kalibratie loopt."
     }
 }

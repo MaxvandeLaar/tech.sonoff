@@ -40,12 +40,12 @@ const SPATIAL_LEARNING_MIN_TIMEOUT = 60 * 1000;
 const SPATIAL_LEARNING_MAX_TIMEOUT = 10 * 60 * 1000;
 const SPATIAL_LEARNING_PROGRESS_INTERVAL = 2 * 1000;
 
-// The texts shown in spatial_learning_status, the progress is appended while learning
+// The translation keys for the texts shown in spatial_learning_status, keyed by state
 const SPATIAL_LEARNING_TEXT = {
-  idle: 'Idle',
-  learning: 'Learning',
-  success: 'Completed',
-  failed: 'Failed',
+  idle: 'spatial_learning.idle',
+  learning: 'spatial_learning.learning',
+  success: 'spatial_learning.success',
+  failed: 'spatial_learning.failed',
 };
 
 /**
@@ -304,7 +304,7 @@ class SensorSNZB06P24 extends ZigBeeDevice {
    * @param {string} state One of the spatial_learning_state values
    * @param {string} [text] The text to show, defaults to the one belonging to the state
    */
-  setSpatialLearningState(state, text = SPATIAL_LEARNING_TEXT[state]) {
+  setSpatialLearningState(state, text = this.homey.__(SPATIAL_LEARNING_TEXT[state])) {
     this.setCapabilityValue('spatial_learning_state', state).catch(this.error);
     this.setCapabilityValue('spatial_learning_status', text).catch(this.error);
   }
@@ -313,7 +313,7 @@ class SensorSNZB06P24 extends ZigBeeDevice {
     this.log('Starting spatial learning');
 
     this.stopSpatialLearningTimers();
-    this.setSpatialLearningState('learning', 'Starting');
+    this.setSpatialLearningState('learning', this.homey.__('spatial_learning.starting'));
 
     if (await this.sendSpatialLearningStart()) return;
 
@@ -408,7 +408,8 @@ class SensorSNZB06P24 extends ZigBeeDevice {
     const update = () => {
       // The run is only done once the result arrives, so the last percent is kept in reserve
       const progress = Math.min(99, Math.floor(((Date.now() - startedAt) / duration) * 100));
-      this.setSpatialLearningState('learning', `${SPATIAL_LEARNING_TEXT.learning} ${progress}%`);
+      const learning = this.homey.__(SPATIAL_LEARNING_TEXT.learning);
+      this.setSpatialLearningState('learning', `${learning} ${progress}%`);
     };
 
     update();

@@ -1,1 +1,9 @@
-{}
+{
+  "spatial_learning": {
+    "idle": "Idle",
+    "starting": "Starting",
+    "learning": "Learning",
+    "success": "Completed",
+    "failed": "Failed"
+  }
+}

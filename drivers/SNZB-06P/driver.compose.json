@@ -3,8 +3,12 @@
     "en": "Ultrasonic Occupancy Sensor (SNZB-06P)"
   },
   "class": "sensor",
-  "platforms": ["local"],
-  "connectivity": ["zigbee"],
+  "platforms": [
+    "local"
+  ],
+  "connectivity": [
+    "zigbee"
+  ],
   "icon": "{{driverAssetsPath}}/icon.svg",
   "images": {
     "large": "{{driverAssetsPath}}/images/large.png",
@@ -14,6 +18,22 @@
     "alarm_motion",
     "alarm_contact"
   ],
+  "capabilitiesOptions": {
+    "alarm_motion": {
+      "title": {
+        "en": "Presence",
+        "nl": "Aanwezigheid"
+      },
+      "insightsTitleTrue": {
+        "en": "Presence detected",
+        "nl": "Aanwezigheid gedetecteerd"
+      },
+      "insightsTitleFalse": {
+        "en": "Presence cleared",
+        "nl": "Aanwezigheid verdwenen"
+      }
+    }
+  },
   "energy": {
     "approximation": {
       "usageOn": 0,

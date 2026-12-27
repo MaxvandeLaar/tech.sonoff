@@ -990,6 +990,22 @@
         "alarm_motion",
         "alarm_contact"
       ],
+      "capabilitiesOptions": {
+        "alarm_motion": {
+          "title": {
+            "en": "Presence",
+            "nl": "Aanwezigheid"
+          },
+          "insightsTitleTrue": {
+            "en": "Presence detected",
+            "nl": "Aanwezigheid gedetecteerd"
+          },
+          "insightsTitleFalse": {
+            "en": "Presence cleared",
+            "nl": "Aanwezigheid verdwenen"
+          }
+        }
+      },
       "energy": {
         "approximation": {
           "usageOn": 0,
@@ -1046,7 +1062,8 @@
     },
     {
       "name": {
-        "en": "Human Presence Sensor (SNZB-06P24)"
+        "en": "Human Presence Sensor (SNZB-06P24)",
+        "nl": "Aanwezigheidssensor (SNZB-06P24)"
       },
       "class": "sensor",
       "platforms": [
@@ -1069,12 +1086,28 @@
         "spatial_learning_state"
       ],
       "capabilitiesOptions": {
+        "alarm_motion": {
+          "title": {
+            "en": "Presence",
+            "nl": "Aanwezigheid"
+          },
+          "insightsTitleTrue": {
+            "en": "Presence detected",
+            "nl": "Aanwezigheid gedetecteerd"
+          },
+          "insightsTitleFalse": {
+            "en": "Presence cleared",
+            "nl": "Aanwezigheid verdwenen"
+          }
+        },
         "button.spatial_learning": {
           "title": {
-            "en": "Start learning"
+            "en": "Start learning",
+            "nl": "Kalibratie starten"
           },
           "desc": {
-            "en": "Teaches the sensor to ignore fixed sources of interference, such as fans. Leave the detection area before starting and stay out until it has finished (about 1 minute)."
+            "en": "Teaches the sensor to ignore fixed sources of interference, such as fans. Leave the detection area before starting and stay out until it has finished (about 1 minute).",
+            "nl": "Leert de sensor om vaste storingsbronnen te negeren, zoals ventilatoren. Verlaat het detectiegebied voordat je begint en blijf weg tot de kalibratie klaar is (ongeveer 1 minuut)."
           }
         }
       },
@@ -1101,7 +1134,8 @@
         "learnmode": {
           "image": "/drivers/SNZB-06P24/assets/learn.svg",
           "instruction": {
-            "en": "Press and hold the button on the device for approximately 5 seconds until the LED slowly flashes red, indicating it's in pairing mode."
+            "en": "Press and hold the button on the device for approximately 5 seconds until the LED slowly flashes red, indicating it's in pairing mode.",
+            "nl": "Houd de knop op het apparaat ongeveer 5 seconden ingedrukt tot de LED langzaam rood knippert; dat geeft aan dat het apparaat in koppelmodus staat."
           }
         }
       },
@@ -1110,17 +1144,20 @@
         {
           "type": "group",
           "label": {
-            "en": "Presence detection"
+            "en": "Presence detection",
+            "nl": "Aanwezigheidsdetectie"
           },
           "children": [
             {
               "id": "occupancy_timeout",
               "type": "number",
               "label": {
-                "en": "Occupancy timeout"
+                "en": "Occupancy timeout",
+                "nl": "Aanwezigheidsvertraging"
               },
               "hint": {
-                "en": "Time without detected presence before the motion alarm is reset. 30 seconds or more is recommended to reduce missed detections."
+                "en": "Time without detected presence before the presence alarm is reset. 30 seconds or more is recommended to reduce missed detections.",
+                "nl": "Tijd zonder gedetecteerde aanwezigheid voordat het aanwezigheidsalarm wordt gereset. 30 seconden of meer wordt aangeraden om gemiste detecties te beperken."
               },
               "value": 30,
               "attr": {
@@ -1129,17 +1166,20 @@
                 "step": 1
               },
               "units": {
-                "en": "s"
+                "en": "s",
+                "nl": "s"
               }
             },
             {
               "id": "radar_sensitivity",
               "type": "number",
               "label": {
-                "en": "Radar sensitivity"
+                "en": "Radar sensitivity",
+                "nl": "Radargevoeligheid"
               },
               "hint": {
-                "en": "Fine-tunes the sensitivity of the radar, from -6 (lowest) to 6 (highest). Run spatial learning again after changing this."
+                "en": "Fine-tunes the sensitivity of the radar, from -6 (lowest) to 6 (highest). Run spatial learning again after changing this.",
+                "nl": "Stelt de gevoeligheid van de radar af, van -6 (laagst) tot 6 (hoogst). Voer de ruimtekalibratie opnieuw uit nadat je dit hebt gewijzigd."
               },
               "value": 0,
               "attr": {
@@ -1153,14 +1193,16 @@
         {
           "type": "group",
           "label": {
-            "en": "Detection zones"
+            "en": "Detection zones",
+            "nl": "Detectiezones"
           },
           "children": [
             {
               "id": "detection_zone_1",
               "type": "checkbox",
               "label": {
-                "en": "Zone 1 (0 - 1 m)"
+                "en": "Zone 1 (0 - 1 m)",
+                "nl": "Zone 1 (0 - 1 m)"
               },
               "value": true
             },
@@ -1168,7 +1210,8 @@
               "id": "detection_zone_2",
               "type": "checkbox",
               "label": {
-                "en": "Zone 2 (1 - 1.5 m)"
+                "en": "Zone 2 (1 - 1.5 m)",
+                "nl": "Zone 2 (1 - 1,5 m)"
               },
               "value": true
             },
@@ -1176,7 +1219,8 @@
               "id": "detection_zone_3",
               "type": "checkbox",
               "label": {
-                "en": "Zone 3 (1.5 - 2 m)"
+                "en": "Zone 3 (1.5 - 2 m)",
+                "nl": "Zone 3 (1,5 - 2 m)"
               },
               "value": true
             },
@@ -1184,7 +1228,8 @@
               "id": "detection_zone_4",
               "type": "checkbox",
               "label": {
-                "en": "Zone 4 (2 - 2.5 m)"
+                "en": "Zone 4 (2 - 2.5 m)",
+                "nl": "Zone 4 (2 - 2,5 m)"
               },
               "value": true
             },
@@ -1192,7 +1237,8 @@
               "id": "detection_zone_5",
               "type": "checkbox",
               "label": {
-                "en": "Zone 5 (2.5 - 3 m)"
+                "en": "Zone 5 (2.5 - 3 m)",
+                "nl": "Zone 5 (2,5 - 3 m)"
               },
               "value": true
             },
@@ -1200,7 +1246,8 @@
               "id": "detection_zone_6",
               "type": "checkbox",
               "label": {
-                "en": "Zone 6 (3 - 3.5 m)"
+                "en": "Zone 6 (3 - 3.5 m)",
+                "nl": "Zone 6 (3 - 3,5 m)"
               },
               "value": true
             },
@@ -1208,7 +1255,8 @@
               "id": "detection_zone_7",
               "type": "checkbox",
               "label": {
-                "en": "Zone 7 (3.5 - 4 m)"
+                "en": "Zone 7 (3.5 - 4 m)",
+                "nl": "Zone 7 (3,5 - 4 m)"
               },
               "value": true
             }
@@ -1217,17 +1265,20 @@
         {
           "type": "group",
           "label": {
-            "en": "Illuminance"
+            "en": "Illuminance",
+            "nl": "Lichtsterkte"
           },
           "children": [
             {
               "id": "illumination_offset",
               "type": "number",
               "label": {
-                "en": "Illuminance offset"
+                "en": "Illuminance offset",
+                "nl": "Lichtsterktecorrectie"
               },
               "hint": {
-                "en": "Offset applied by the sensor to the measured illuminance."
+                "en": "Offset applied by the sensor to the measured illuminance.",
+                "nl": "Correctie die de sensor toepast op de gemeten lichtsterkte."
               },
               "value": 0,
               "attr": {
@@ -1236,7 +1287,8 @@
                 "step": 1
               },
               "units": {
-                "en": "lx"
+                "en": "lx",
+                "nl": "lx"
               }
             }
           ]
@@ -2512,10 +2564,12 @@
       {
         "id": "SNZB-06P24_detection_range_is",
         "title": {
-          "en": "The detection range !{{is|is not}} at least ..."
+          "en": "The detection range !{{is|is not}} at least ...",
+          "nl": "Het detectiebereik !{{is|is niet}} minimaal ..."
         },
         "titleFormatted": {
-          "en": "The detection range !{{is|is not}} at least [[range]]"
+          "en": "The detection range !{{is|is not}} at least [[range]]",
+          "nl": "Het detectiebereik !{{is|is niet}} minimaal [[range]]"
         },
         "args": [
           {
@@ -2527,49 +2581,57 @@
             "type": "dropdown",
             "name": "range",
             "title": {
-              "en": "Range"
+              "en": "Range",
+              "nl": "Bereik"
             },
             "values": [
               {
                 "id": "1",
                 "title": {
-                  "en": "1 m"
+                  "en": "1 m",
+                  "nl": "1 m"
                 }
               },
               {
                 "id": "1.5",
                 "title": {
-                  "en": "1.5 m"
+                  "en": "1.5 m",
+                  "nl": "1,5 m"
                 }
               },
               {
                 "id": "2",
                 "title": {
-                  "en": "2 m"
+                  "en": "2 m",
+                  "nl": "2 m"
                 }
               },
               {
                 "id": "2.5",
                 "title": {
-                  "en": "2.5 m"
+                  "en": "2.5 m",
+                  "nl": "2,5 m"
                 }
               },
               {
                 "id": "3",
                 "title": {
-                  "en": "3 m"
+                  "en": "3 m",
+                  "nl": "3 m"
                 }
               },
               {
                 "id": "3.5",
                 "title": {
-                  "en": "3.5 m"
+                  "en": "3.5 m",
+                  "nl": "3,5 m"
                 }
               },
               {
                 "id": "4",
                 "title": {
-                  "en": "4 m"
+                  "en": "4 m",
+                  "nl": "4 m"
                 }
               }
             ]
@@ -2579,10 +2641,12 @@
       {
         "id": "SNZB-06P24_detection_zone_enabled",
         "title": {
-          "en": "A detection zone !{{is|is not}} turned on"
+          "en": "A detection zone !{{is|is not}} turned on",
+          "nl": "Een detectiezone !{{is|is niet}} ingeschakeld"
         },
         "titleFormatted": {
-          "en": "Detection zone [[zone]] !{{is|is not}} turned on"
+          "en": "Detection zone [[zone]] !{{is|is not}} turned on",
+          "nl": "Detectiezone [[zone]] !{{is|is niet}} ingeschakeld"
         },
         "args": [
           {
@@ -2594,49 +2658,57 @@
             "type": "dropdown",
             "name": "zone",
             "title": {
-              "en": "Zone"
+              "en": "Zone",
+              "nl": "Zone"
             },
             "values": [
               {
                 "id": "detection_zone_1",
                 "title": {
-                  "en": "Zone 1 (0 - 1 m)"
+                  "en": "Zone 1 (0 - 1 m)",
+                  "nl": "Zone 1 (0 - 1 m)"
                 }
               },
               {
                 "id": "detection_zone_2",
                 "title": {
-                  "en": "Zone 2 (1 - 1.5 m)"
+                  "en": "Zone 2 (1 - 1.5 m)",
+                  "nl": "Zone 2 (1 - 1,5 m)"
                 }
               },
               {
                 "id": "detection_zone_3",
                 "title": {
-                  "en": "Zone 3 (1.5 - 2 m)"
+                  "en": "Zone 3 (1.5 - 2 m)",
+                  "nl": "Zone 3 (1,5 - 2 m)"
                 }
               },
               {
                 "id": "detection_zone_4",
                 "title": {
-                  "en": "Zone 4 (2 - 2.5 m)"
+                  "en": "Zone 4 (2 - 2.5 m)",
+                  "nl": "Zone 4 (2 - 2,5 m)"
                 }
               },
               {
                 "id": "detection_zone_5",
                 "title": {
-                  "en": "Zone 5 (2.5 - 3 m)"
+                  "en": "Zone 5 (2.5 - 3 m)",
+                  "nl": "Zone 5 (2,5 - 3 m)"
                 }
               },
               {
                 "id": "detection_zone_6",
                 "title": {
-                  "en": "Zone 6 (3 - 3.5 m)"
+                  "en": "Zone 6 (3 - 3.5 m)",
+                  "nl": "Zone 6 (3 - 3,5 m)"
                 }
               },
               {
                 "id": "detection_zone_7",
                 "title": {
-                  "en": "Zone 7 (3.5 - 4 m)"
+                  "en": "Zone 7 (3.5 - 4 m)",
+                  "nl": "Zone 7 (3,5 - 4 m)"
                 }
               }
             ]
@@ -2648,13 +2720,16 @@
       {
         "id": "SNZB-06P24_set_detection_range",
         "title": {
-          "en": "Set the detection range"
+          "en": "Set the detection range",
+          "nl": "Het detectiebereik instellen"
         },
         "titleFormatted": {
-          "en": "Set the detection range to [[range]]"
+          "en": "Set the detection range to [[range]]",
+          "nl": "Stel het detectiebereik in op [[range]]"
         },
         "hint": {
-          "en": "Enables all detection zones up to the chosen distance and disables the zones beyond it."
+          "en": "Enables all detection zones up to the chosen distance and disables the zones beyond it.",
+          "nl": "Schakelt alle detectiezones tot de gekozen afstand in en de zones daarbuiten uit."
         },
         "args": [
           {
@@ -2666,49 +2741,57 @@
             "type": "dropdown",
             "name": "range",
             "title": {
-              "en": "Range"
+              "en": "Range",
+              "nl": "Bereik"
             },
             "values": [
               {
                 "id": "1",
                 "title": {
-                  "en": "1 m"
+                  "en": "1 m",
+                  "nl": "1 m"
                 }
               },
               {
                 "id": "1.5",
                 "title": {
-                  "en": "1.5 m"
+                  "en": "1.5 m",
+                  "nl": "1,5 m"
                 }
               },
               {
                 "id": "2",
                 "title": {
-                  "en": "2 m"
+                  "en": "2 m",
+                  "nl": "2 m"
                 }
               },
               {
                 "id": "2.5",
                 "title": {
-                  "en": "2.5 m"
+                  "en": "2.5 m",
+                  "nl": "2,5 m"
                 }
               },
               {
                 "id": "3",
                 "title": {
-                  "en": "3 m"
+                  "en": "3 m",
+                  "nl": "3 m"
                 }
               },
               {
                 "id": "3.5",
                 "title": {
-                  "en": "3.5 m"
+                  "en": "3.5 m",
+                  "nl": "3,5 m"
                 }
               },
               {
                 "id": "4",
                 "title": {
-                  "en": "4 m"
+                  "en": "4 m",
+                  "nl": "4 m"
                 }
               }
             ]
@@ -2718,13 +2801,16 @@
       {
         "id": "SNZB-06P24_set_detection_zone",
         "title": {
-          "en": "Turn a detection zone on or off"
+          "en": "Turn a detection zone on or off",
+          "nl": "Een detectiezone in- of uitschakelen"
         },
         "titleFormatted": {
-          "en": "Turn detection zone [[zone]] [[state]]"
+          "en": "Turn detection zone [[zone]] [[state]]",
+          "nl": "Schakel detectiezone [[zone]] [[state]]"
         },
         "hint": {
-          "en": "Changes a single zone, which allows gaps in the detected range. Use this to ignore a specific distance, such as a doorway."
+          "en": "Changes a single zone, which allows gaps in the detected range. Use this to ignore a specific distance, such as a doorway.",
+          "nl": "Wijzigt één zone, waardoor er gaten in het gedetecteerde bereik kunnen vallen. Gebruik dit om een specifieke afstand te negeren, zoals een deuropening."
         },
         "args": [
           {
@@ -2736,49 +2822,57 @@
             "type": "dropdown",
             "name": "zone",
             "title": {
-              "en": "Zone"
+              "en": "Zone",
+              "nl": "Zone"
             },
             "values": [
               {
                 "id": "detection_zone_1",
                 "title": {
-                  "en": "Zone 1 (0 - 1 m)"
+                  "en": "Zone 1 (0 - 1 m)",
+                  "nl": "Zone 1 (0 - 1 m)"
                 }
               },
               {
                 "id": "detection_zone_2",
                 "title": {
-                  "en": "Zone 2 (1 - 1.5 m)"
+                  "en": "Zone 2 (1 - 1.5 m)",
+                  "nl": "Zone 2 (1 - 1,5 m)"
                 }
               },
               {
                 "id": "detection_zone_3",
                 "title": {
-                  "en": "Zone 3 (1.5 - 2 m)"
+                  "en": "Zone 3 (1.5 - 2 m)",
+                  "nl": "Zone 3 (1,5 - 2 m)"
                 }
               },
               {
                 "id": "detection_zone_4",
                 "title": {
-                  "en": "Zone 4 (2 - 2.5 m)"
+                  "en": "Zone 4 (2 - 2.5 m)",
+                  "nl": "Zone 4 (2 - 2,5 m)"
                 }
               },
               {
                 "id": "detection_zone_5",
                 "title": {
-                  "en": "Zone 5 (2.5 - 3 m)"
+                  "en": "Zone 5 (2.5 - 3 m)",
+                  "nl": "Zone 5 (2,5 - 3 m)"
                 }
               },
               {
                 "id": "detection_zone_6",
                 "title": {
-                  "en": "Zone 6 (3 - 3.5 m)"
+                  "en": "Zone 6 (3 - 3.5 m)",
+                  "nl": "Zone 6 (3 - 3,5 m)"
                 }
               },
               {
                 "id": "detection_zone_7",
                 "title": {
-                  "en": "Zone 7 (3.5 - 4 m)"
+                  "en": "Zone 7 (3.5 - 4 m)",
+                  "nl": "Zone 7 (3,5 - 4 m)"
                 }
               }
             ]
@@ -2787,19 +2881,22 @@
             "type": "dropdown",
             "name": "state",
             "title": {
-              "en": "State"
+              "en": "State",
+              "nl": "Status"
             },
             "values": [
               {
                 "id": "on",
                 "title": {
-                  "en": "on"
+                  "en": "on",
+                  "nl": "in"
                 }
               },
               {
                 "id": "off",
                 "title": {
-                  "en": "off"
+                  "en": "off",
+                  "nl": "uit"
                 }
               }
             ]
@@ -2838,18 +2935,22 @@
       "getable": true,
       "setable": false,
       "uiComponent": "sensor",
+      "icon": "/assets/capabilities/detection_range.svg",
       "units": {
-        "en": "m"
+        "en": "m",
+        "nl": "m"
       },
       "min": 0,
       "max": 4,
       "step": 0.5,
       "decimals": 1,
       "title": {
-        "en": "Detection range"
+        "en": "Detection range",
+        "nl": "Detectiebereik"
       },
       "desc": {
-        "en": "The distance up to which the sensor currently looks for presence, based on the enabled detection zones."
+        "en": "The distance up to which the sensor currently looks for presence, based on the enabled detection zones.",
+        "nl": "De afstand waarop de sensor op dit moment naar aanwezigheid zoekt, op basis van de ingeschakelde detectiezones."
       }
     },
     "spatial_learning_state": {
@@ -2857,37 +2958,44 @@
       "getable": true,
       "setable": false,
       "uiComponent": null,
+      "icon": "/assets/capabilities/spatial_learning.svg",
       "values": [
         {
           "id": "idle",
           "title": {
-            "en": "Idle"
+            "en": "Idle",
+            "nl": "Niet gestart"
           }
         },
         {
           "id": "learning",
           "title": {
-            "en": "Learning"
+            "en": "Learning",
+            "nl": "Kalibreren"
           }
         },
         {
           "id": "success",
           "title": {
-            "en": "Completed"
+            "en": "Completed",
+            "nl": "Voltooid"
           }
         },
         {
           "id": "failed",
           "title": {
-            "en": "Failed"
+            "en": "Failed",
+            "nl": "Mislukt"
           }
         }
       ],
       "title": {
-        "en": "Spatial learning"
+        "en": "Spatial learning",
+        "nl": "Ruimtekalibratie"
       },
       "desc": {
-        "en": "Status of the calibration that teaches the sensor to ignore fixed sources of interference."
+        "en": "Status of the calibration that teaches the sensor to ignore fixed sources of interference.",
+        "nl": "Status van de kalibratie die de sensor leert om vaste storingsbronnen te negeren."
       }
     },
     "spatial_learning_status": {
@@ -2895,12 +3003,15 @@
       "getable": true,
       "setable": false,
       "uiComponent": "sensor",
+      "icon": "/assets/capabilities/spatial_learning.svg",
       "insights": false,
       "title": {
-        "en": "Spatial learning"
+        "en": "Spatial learning",
+        "nl": "Ruimtekalibratie"
       },
       "desc": {
-        "en": "Status of the calibration that teaches the sensor to ignore fixed sources of interference, including its progress while it runs."
+        "en": "Status of the calibration that teaches the sensor to ignore fixed sources of interference, including its progress while it runs.",
+        "nl": "Status van de kalibratie die de sensor leert om vaste storingsbronnen te negeren, inclusief de voortgang terwijl de kalibratie loopt."
       }
     }
   }

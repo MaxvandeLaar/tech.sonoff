@@ -2,17 +2,20 @@
   {
     "type": "group",
     "label": {
-      "en": "Presence detection"
+      "en": "Presence detection",
+      "nl": "Aanwezigheidsdetectie"
     },
     "children": [
       {
         "id": "occupancy_timeout",
         "type": "number",
         "label": {
-          "en": "Occupancy timeout"
+          "en": "Occupancy timeout",
+          "nl": "Aanwezigheidsvertraging"
         },
         "hint": {
-          "en": "Time without detected presence before the motion alarm is reset. 30 seconds or more is recommended to reduce missed detections."
+          "en": "Time without detected presence before the presence alarm is reset. 30 seconds or more is recommended to reduce missed detections.",
+          "nl": "Tijd zonder gedetecteerde aanwezigheid voordat het aanwezigheidsalarm wordt gereset. 30 seconden of meer wordt aangeraden om gemiste detecties te beperken."
         },
         "value": 30,
         "attr": {
@@ -21,17 +24,20 @@
           "step": 1
         },
         "units": {
-          "en": "s"
+          "en": "s",
+          "nl": "s"
         }
       },
       {
         "id": "radar_sensitivity",
         "type": "number",
         "label": {
-          "en": "Radar sensitivity"
+          "en": "Radar sensitivity",
+          "nl": "Radargevoeligheid"
         },
         "hint": {
-          "en": "Fine-tunes the sensitivity of the radar, from -6 (lowest) to 6 (highest). Run spatial learning again after changing this."
+          "en": "Fine-tunes the sensitivity of the radar, from -6 (lowest) to 6 (highest). Run spatial learning again after changing this.",
+          "nl": "Stelt de gevoeligheid van de radar af, van -6 (laagst) tot 6 (hoogst). Voer de ruimtekalibratie opnieuw uit nadat je dit hebt gewijzigd."
         },
         "value": 0,
         "attr": {
@@ -45,14 +51,16 @@
   {
     "type": "group",
     "label": {
-      "en": "Detection zones"
+      "en": "Detection zones",
+      "nl": "Detectiezones"
     },
     "children": [
       {
         "id": "detection_zone_1",
         "type": "checkbox",
         "label": {
-          "en": "Zone 1 (0 - 1 m)"
+          "en": "Zone 1 (0 - 1 m)",
+          "nl": "Zone 1 (0 - 1 m)"
         },
         "value": true
       },
@@ -60,7 +68,8 @@
         "id": "detection_zone_2",
         "type": "checkbox",
         "label": {
-          "en": "Zone 2 (1 - 1.5 m)"
+          "en": "Zone 2 (1 - 1.5 m)",
+          "nl": "Zone 2 (1 - 1,5 m)"
         },
         "value": true
       },
@@ -68,7 +77,8 @@
         "id": "detection_zone_3",
         "type": "checkbox",
         "label": {
-          "en": "Zone 3 (1.5 - 2 m)"
+          "en": "Zone 3 (1.5 - 2 m)",
+          "nl": "Zone 3 (1,5 - 2 m)"
         },
         "value": true
       },
@@ -76,7 +86,8 @@
         "id": "detection_zone_4",
         "type": "checkbox",
         "label": {
-          "en": "Zone 4 (2 - 2.5 m)"
+          "en": "Zone 4 (2 - 2.5 m)",
+          "nl": "Zone 4 (2 - 2,5 m)"
         },
         "value": true
       },
@@ -84,7 +95,8 @@
         "id": "detection_zone_5",
         "type": "checkbox",
         "label": {
-          "en": "Zone 5 (2.5 - 3 m)"
+          "en": "Zone 5 (2.5 - 3 m)",
+          "nl": "Zone 5 (2,5 - 3 m)"
         },
         "value": true
       },
@@ -92,7 +104,8 @@
         "id": "detection_zone_6",
         "type": "checkbox",
         "label": {
-          "en": "Zone 6 (3 - 3.5 m)"
+          "en": "Zone 6 (3 - 3.5 m)",
+          "nl": "Zone 6 (3 - 3,5 m)"
         },
         "value": true
       },
@@ -100,7 +113,8 @@
         "id": "detection_zone_7",
         "type": "checkbox",
         "label": {
-          "en": "Zone 7 (3.5 - 4 m)"
+          "en": "Zone 7 (3.5 - 4 m)",
+          "nl": "Zone 7 (3,5 - 4 m)"
         },
         "value": true
       }
@@ -109,17 +123,20 @@
   {
     "type": "group",
     "label": {
-      "en": "Illuminance"
+      "en": "Illuminance",
+      "nl": "Lichtsterkte"
     },
     "children": [
       {
         "id": "illumination_offset",
         "type": "number",
         "label": {
-          "en": "Illuminance offset"
+          "en": "Illuminance offset",
+          "nl": "Lichtsterktecorrectie"
         },
         "hint": {
-          "en": "Offset applied by the sensor to the measured illuminance."
+          "en": "Offset applied by the sensor to the measured illuminance.",
+          "nl": "Correctie die de sensor toepast op de gemeten lichtsterkte."
         },
         "value": 0,
         "attr": {
@@ -128,7 +145,8 @@
           "step": 1
         },
         "units": {
-          "en": "lx"
+          "en": "lx",
+          "nl": "lx"
         }
       }
     ]

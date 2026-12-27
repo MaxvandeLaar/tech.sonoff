@@ -1,0 +1,9 @@
+{
+  "spatial_learning": {
+    "idle": "Niet gestart",
+    "starting": "Starten",
+    "learning": "Kalibreren",
+    "success": "Voltooid",
+    "failed": "Mislukt"
+  }
+}

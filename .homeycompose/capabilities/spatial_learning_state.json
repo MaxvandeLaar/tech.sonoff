@@ -3,36 +3,43 @@
     "getable": true,
     "setable": false,
     "uiComponent": null,
+    "icon": "/assets/capabilities/spatial_learning.svg",
     "values": [
         {
             "id": "idle",
             "title": {
-                "en": "Idle"
+                "en": "Idle",
+                "nl": "Niet gestart"
             }
         },
         {
             "id": "learning",
             "title": {
-                "en": "Learning"
+                "en": "Learning",
+                "nl": "Kalibreren"
             }
         },
         {
             "id": "success",
             "title": {
-                "en": "Completed"
+                "en": "Completed",
+                "nl": "Voltooid"
             }
         },
         {
             "id": "failed",
             "title": {
-                "en": "Failed"
+                "en": "Failed",
+                "nl": "Mislukt"
             }
         }
     ],
     "title": {
-        "en": "Spatial learning"
+        "en": "Spatial learning",
+        "nl": "Ruimtekalibratie"
     },
     "desc": {
-        "en": "Status of the calibration that teaches the sensor to ignore fixed sources of interference."
+        "en": "Status of the calibration that teaches the sensor to ignore fixed sources of interference.",
+        "nl": "Status van de kalibratie die de sensor leert om vaste storingsbronnen te negeren."
     }
 }

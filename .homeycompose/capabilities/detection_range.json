@@ -3,17 +3,21 @@
     "getable": true,
     "setable": false,
     "uiComponent": "sensor",
+    "icon": "/assets/capabilities/detection_range.svg",
     "units": {
-        "en": "m"
+        "en": "m",
+        "nl": "m"
     },
     "min": 0,
     "max": 4,
     "step": 0.5,
     "decimals": 1,
     "title": {
-        "en": "Detection range"
+        "en": "Detection range",
+        "nl": "Detectiebereik"
     },
     "desc": {
-        "en": "The distance up to which the sensor currently looks for presence, based on the enabled detection zones."
+        "en": "The distance up to which the sensor currently looks for presence, based on the enabled detection zones.",
+        "nl": "De afstand waarop de sensor op dit moment naar aanwezigheid zoekt, op basis van de ingeschakelde detectiezones."
     }
 }

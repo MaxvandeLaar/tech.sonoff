@@ -1,6 +1,7 @@
 {
   "name": {
-    "en": "Human Presence Sensor (SNZB-06P24)"
+    "en": "Human Presence Sensor (SNZB-06P24)",
+    "nl": "Aanwezigheidssensor (SNZB-06P24)"
   },
   "class": "sensor",
   "platforms": [
@@ -23,12 +24,28 @@
     "spatial_learning_state"
   ],
   "capabilitiesOptions": {
+    "alarm_motion": {
+      "title": {
+        "en": "Presence",
+        "nl": "Aanwezigheid"
+      },
+      "insightsTitleTrue": {
+        "en": "Presence detected",
+        "nl": "Aanwezigheid gedetecteerd"
+      },
+      "insightsTitleFalse": {
+        "en": "Presence cleared",
+        "nl": "Aanwezigheid verdwenen"
+      }
+    },
     "button.spatial_learning": {
       "title": {
-        "en": "Start learning"
+        "en": "Start learning",
+        "nl": "Kalibratie starten"
       },
       "desc": {
-        "en": "Teaches the sensor to ignore fixed sources of interference, such as fans. Leave the detection area before starting and stay out until it has finished (about 1 minute)."
+        "en": "Teaches the sensor to ignore fixed sources of interference, such as fans. Leave the detection area before starting and stay out until it has finished (about 1 minute).",
+        "nl": "Leert de sensor om vaste storingsbronnen te negeren, zoals ventilatoren. Verlaat het detectiegebied voordat je begint en blijf weg tot de kalibratie klaar is (ongeveer 1 minuut)."
       }
     }
   },
@@ -55,7 +72,8 @@
     "learnmode": {
       "image": "{{driverAssetsPath}}/learn.svg",
       "instruction": {
-        "en": "Press and hold the button on the device for approximately 5 seconds until the LED slowly flashes red, indicating it's in pairing mode."
+        "en": "Press and hold the button on the device for approximately 5 seconds until the LED slowly flashes red, indicating it's in pairing mode.",
+        "nl": "Houd de knop op het apparaat ongeveer 5 seconden ingedrukt tot de LED langzaam rood knippert; dat geeft aan dat het apparaat in koppelmodus staat."
       }
     }
   }
